@@ -27,3 +27,50 @@ const prices = { tomatoes: 120, onions: 80, sukuma: 20 };
 for (const [name, price] of Object.entries(prices)) {
   console.log(`${name}: KSh ${price}`);
 }
+const member = {
+  id: 3,
+  name: "Akinyi Achieng",
+  phone: "0733444555",
+  county: "Kisumu",
+};
+
+// 1. Basic unpacking & renaming/defaults
+const { name, phone } = member;
+const { name: fullName, county: home = "Unknown", savings = 0 } = member;
+console.log({ name, phone, fullName, home, savings });
+
+// 2. Nested destructuring
+const order = {
+  id: 1042,
+  customer: { name: "Brian Otieno", phone: "0722111222" },
+  delivery: { area: "Kilimani", fee: 150 },
+};
+const {
+  id,
+  customer: { name: customerName },
+  delivery: { fee },
+} = order;
+console.log({ id, customerName, fee });
+
+// 3. Function parameters & options default
+function memberLabel({ name: labelName, county = "Unknown" }) {
+  return `${labelName} (${county})`;
+}
+
+function formatKsh(amount, { decimals = 0, prefix = "KSh " } = {}) {
+  const options = { minimumFractionDigits: decimals };
+  return prefix + amount.toLocaleString("en-KE", options);
+}
+
+console.log(memberLabel(member));
+console.log(formatKsh(1500));
+console.log(formatKsh(1500, { decimals: 2 }));
+
+// 4. Array methods with destructuring
+const members = [
+  { name: "Wanjiru", paid: 3000 },
+  { name: "Otieno", paid: 1500 },
+];
+const names = members.map(({ name: memberName }) => memberName);
+const total = members.reduce((sum, { paid }) => sum + paid, 0);
+console.log({ names, total });
