@@ -9,7 +9,7 @@ const summary = (member) => `${member.name}: KSh ${totalPaid(member)}`;
 
 const addPayment = (list, id, amount) =>
   list.map((m) =>
-    m.id === id ? { ...m, payments: [...m.payments, amount] } : m
+    m.id === id ? { ...m, payments: [...m.payments, amount] } : m,
   );
 
 console.log(members.map(summary));
